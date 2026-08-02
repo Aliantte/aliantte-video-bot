@@ -109,7 +109,7 @@ export default function Home() {
   };
 
   return (
-    <div className="h-screen flex flex-col" style={{ background: "var(--ink)" }}>
+    <div className="min-h-screen flex flex-col md:h-screen" style={{ background: "var(--ink)" }}>
       <Toolbar
         onImport={handleImport}
         settings={settings}
@@ -121,7 +121,7 @@ export default function Home() {
         isExporting={isExporting}
       />
 
-      <div className="flex-1 flex min-h-0">
+      <div className="flex-1 flex flex-col md:flex-row min-h-0">
         <ClipBin
           clips={sourceClips}
           activeId={activeClipId}

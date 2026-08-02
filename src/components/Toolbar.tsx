@@ -36,7 +36,7 @@ export default function Toolbar({
 
   return (
     <header
-      className="flex flex-wrap items-center gap-3 border-b px-5 py-3"
+      className="flex flex-wrap items-center gap-2.5 md:gap-3 border-b px-3 md:px-5 py-2.5 md:py-3"
       style={{ borderColor: "var(--line)", background: "var(--panel)" }}
     >
       <div className="flex items-center gap-2 mr-2">
@@ -133,12 +133,12 @@ export default function Toolbar({
         </select>
       </label>
 
-      <div className="flex-1" />
+      <div className="flex-1 hidden sm:block" />
 
       <button
         onClick={onExport}
         disabled={exportDisabled || isExporting}
-        className="font-mono text-xs px-4 py-1.5 rounded-sm font-semibold transition-opacity disabled:opacity-40"
+        className="font-mono text-xs px-4 py-1.5 rounded-sm font-semibold transition-opacity disabled:opacity-40 w-full sm:w-auto order-last"
         style={{ background: "var(--grease)", color: "#1a1200" }}
       >
         {isExporting ? "Exporting…" : "Export sequence"}

@@ -93,8 +93,11 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
   const outPct = (outPoint / clip.duration) * 100;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 p-5 gap-4">
-      <div className="flex-1 min-h-0 rounded-md overflow-hidden flex items-center justify-center" style={{ background: "#000" }}>
+    <div className="flex-1 flex flex-col min-h-0 p-4 md:p-5 gap-4">
+      <div
+        className="flex-1 min-h-[220px] md:min-h-0 rounded-md overflow-hidden flex items-center justify-center"
+        style={{ background: "#000" }}
+      >
         <video
           ref={videoRef}
           src={clip.url}
@@ -122,7 +125,7 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
       <div
         ref={trackRef}
         className="relative h-12 rounded-sm select-none"
-        style={{ background: "var(--panel-raised)", border: "1px solid var(--line)" }}
+        style={{ background: "var(--panel-raised)", border: "1px solid var(--line)", touchAction: "none" }}
       >
         {/* silence gap ticks */}
         {gaps.map((g, i) => (
@@ -162,8 +165,8 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
         {/* in handle — styled like a splice mark */}
         <div
           onPointerDown={() => setDragging("in")}
-          className="absolute top-0 bottom-0 w-3 -ml-1.5 cursor-ew-resize flex items-center justify-center"
-          style={{ left: `${inPct}%` }}
+          className="absolute top-0 bottom-0 w-6 -ml-3 cursor-ew-resize flex items-center justify-center"
+          style={{ left: `${inPct}%`, touchAction: "none" }}
         >
           <div className="w-1 h-full" style={{ background: "var(--grease)" }} />
         </div>
@@ -171,8 +174,8 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
         {/* out handle */}
         <div
           onPointerDown={() => setDragging("out")}
-          className="absolute top-0 bottom-0 w-3 -ml-1.5 cursor-ew-resize flex items-center justify-center"
-          style={{ left: `${outPct}%` }}
+          className="absolute top-0 bottom-0 w-6 -ml-3 cursor-ew-resize flex items-center justify-center"
+          style={{ left: `${outPct}%`, touchAction: "none" }}
         >
           <div className="w-1 h-full" style={{ background: "var(--grease)" }} />
         </div>
@@ -182,7 +185,7 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
         <button
           onClick={runAutoTrim}
           disabled={analyzing}
-          className="font-mono text-xs px-3 py-1.5 rounded-sm border disabled:opacity-50"
+          className="font-mono text-xs px-3 py-1.5 rounded-sm border disabled:opacity-50 w-full sm:w-auto"
           style={{ borderColor: "var(--line)", background: "var(--panel-raised)", color: "var(--paper)" }}
         >
           {analyzing ? "Analyzing audio…" : "Auto-suggest trim"}
@@ -213,11 +216,11 @@ export default function Trimmer({ clip, stylePreset, onAddSegment }: TrimmerProp
           </span>
         )}
 
-        <div className="flex-1" />
+        <div className="flex-1 hidden sm:block" />
 
         <button
           onClick={() => onAddSegment(clip.id, inPoint, outPoint)}
-          className="font-mono text-xs px-4 py-1.5 rounded-sm font-semibold"
+          className="font-mono text-xs px-4 py-1.5 rounded-sm font-semibold w-full sm:w-auto"
           style={{ background: "var(--splice-green)", color: "#0a1a10" }}
         >
           Add trim to sequence →

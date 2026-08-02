@@ -13,7 +13,7 @@ interface ClipBinProps {
 export default function ClipBin({ clips, activeId, onSelect, onAddToSequence }: ClipBinProps) {
   return (
     <aside
-      className="w-64 shrink-0 border-r flex flex-col"
+      className="w-full md:w-64 md:shrink-0 border-b md:border-b-0 md:border-r flex flex-col"
       style={{ borderColor: "var(--line)", background: "var(--panel)" }}
     >
       <div
@@ -22,9 +22,9 @@ export default function ClipBin({ clips, activeId, onSelect, onAddToSequence }: 
       >
         Bin — {clips.length} clip{clips.length === 1 ? "" : "s"}
       </div>
-      <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1.5">
+      <div className="flex-1 md:overflow-y-auto overflow-x-auto p-2 flex flex-row md:flex-col gap-1.5 max-h-none md:max-h-none">
         {clips.length === 0 && (
-          <p className="text-xs px-2 py-6 text-center" style={{ color: "var(--paper-dim)" }}>
+          <p className="text-xs px-2 py-6 text-center w-full" style={{ color: "var(--paper-dim)" }}>
             Import clips to get started.
           </p>
         )}
@@ -32,7 +32,7 @@ export default function ClipBin({ clips, activeId, onSelect, onAddToSequence }: 
           <button
             key={clip.id}
             onClick={() => onSelect(clip.id)}
-            className="text-left rounded-sm border p-2 flex gap-2 items-center transition-colors group"
+            className="text-left rounded-sm border p-2 flex gap-2 items-center transition-colors group shrink-0 w-56 md:w-auto"
             style={{
               borderColor: activeId === clip.id ? "var(--grease)" : "var(--line)",
               background: activeId === clip.id ? "var(--panel-raised)" : "transparent",
@@ -69,7 +69,7 @@ export default function ClipBin({ clips, activeId, onSelect, onAddToSequence }: 
                   onAddToSequence(clip.id);
                 }
               }}
-              className="shrink-0 font-mono text-[13px] w-5 h-5 rounded-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              className="shrink-0 font-mono text-[13px] w-5 h-5 rounded-sm flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
               style={{ background: "var(--grease)", color: "#1a1200" }}
               title="Add whole clip to sequence"
             >
